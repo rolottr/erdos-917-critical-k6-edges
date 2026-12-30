@@ -1,0 +1,19 @@
+id	claim	status	depends_on
+L	All large orders have a 6-critical graph with at least n²⁄4-O(n) edges	unchecked	-
+H	Surplus forces three nearly complete spanning linear shores up to o(n) exceptions in critical graphs	unchecked	-
+N	No such three spanning shores occur in a six-critical sequence	unchecked	-
+J	FC 917(ii) via spanning stability	unchecked	L,H,N
+D	Fixed surplus alone implies the spanning partition for general graphs	failed:10-vertex family seed	-
+Y	Deleting any vertex preserves agreement on its surviving bipartition side	failed:P5	-
+M	Both small parts in the unequal threshold regime admit short-row matchings from almost all S	unchecked	-
+C	A sublinear matching number in the large part implies the quarter bound in this regime	unchecked	M
+P	In the linear matching case the sum of S-X edges and internal S edges is at most t²+o(t²) by parity	unchecked	M
+B	Block attachments save at least the largest block edge count in the linear case	unchecked	P
+G	The continuous reserve H is at least 1/52 on the stated domain	unchecked	-
+F	The small cut and component budget suffices in the linear case	unchecked	P,G
+Q	Every threshold regime covered by the conditional argument has the quarter bound	unchecked	C,B,F
+Z	Every fixed-surplus sequence has a subsequence satisfying one of the sufficient regimes	unchecked	-
+U	Every 6-critical family has limsup at most 1/4	unchecked	Q,Z
+T	FC 917(ii) via unequal threshold reduction	unchecked	L,U
+X	An unbounded 6-critical family has a fixed surplus	unchecked	-
+V	Deterministic finite tests pass on the explicit domains in the verifier	checked:finite domains	-

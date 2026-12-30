@@ -1,0 +1,24 @@
+{
+  "constants": {
+    "BLOCK_INDUCTION_TRIALS": 200,
+    "K1ST_COEFF": "4/7",
+    "K1ST_Q_T3": "2/63",
+    "LMY_T4_DU2": "-9/512",
+    "LMY_T5_DU2": "-216/3125",
+    "M6_GRAPHS_ENUMERATED": 156,
+    "ORGATE_EDGES": 523,
+    "ORGATE_RHS_C": 0,
+    "ORGATE_TWO_EH": 68,
+    "ORGATE_VERIFIED_DELETIONS": 13,
+    "ORGATE_VERTICES": 46,
+    "PURE_U_BRANCHES_VERIFIED": 792,
+    "QP_12_47": "12/47",
+    "QP_12_47_EH": "42/2209",
+    "QP_12_47_WIT_CAP": "9/2209",
+    "QP_6_23": "6/23",
+    "T5_GRAPHS_ENUMERATED": 34,
+    "T5_NONJOIN_MAX_EDGES_PASSING": 6
+  },
+  "script": "verify_917_compute.py",
+  "script_sha256": "138cf53668cb1ee5150ffb276b55a14a0b9dacdc1d3e60de3aff68eb79f48df7"
+}

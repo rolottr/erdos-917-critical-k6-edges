@@ -1,0 +1,9 @@
+{
+  "script": "verify.py",
+  "script_sha256": "4e21a0404de21f55ef58142d1f73fba061f4cc803a913419026dda8c715dc24c",
+  "constants": {
+    "masks": 141220,
+    "pairs": 118,
+    "labels": 240
+  }
+}

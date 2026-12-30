@@ -1,0 +1,101 @@
+theorem construction_matches (n : ℕ) : f 6 n = sixMaximum n := rfl
+
+theorem lower_all {n : ℕ} (h : 11 ≤ n) : n^2 + 57 ≤ 4 * f 6 n + 6*n :=
+  maximum_lower h
+
+open SimpleGraph
+
+def Upper : Prop := ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
+  IsKCritical G 6 → 4 * (G.edgeSet.ncard : ℝ) ≤ (1+ε) * (n : ℝ)^2
+
+theorem upper_iff : Target917 ↔ Upper := by
+  have large := eventually_ge_atTop (11 : ℕ)
+  have nn (n : ℕ) (hn : 11 ≤ n) : 0 < (n : ℝ) := by
+    exact_mod_cast (show 0 < n by omega)
+  have dn (n : ℕ) (hn : 11 ≤ n) : 0 < (n : ℝ)^2 / 4 :=
+    div_pos (pow_pos (nn n hn) _) (by norm_num)
+  have dn' : ∀ᶠ n : ℕ in atTop, (n : ℝ)^2 / 4 ≠ 0 :=
+    large.mono fun n hn => (dn n hn).ne'
+  unfold Target917
+  rw [isEquivalent_iff_tendsto_one dn',Metric.tendsto_nhds]
+  constructor
+  · intro h ε he
+    filter_upwards [large,h ε he] with n hn b
+    rw [Real.dist_eq,Pi.div_apply,abs_lt] at b
+    intro G hg
+    have le : G.edgeSet.ncard ≤ f 6 n := le_sixMaximum hg
+    have g : (G.edgeSet.ncard : ℝ) ≤ (f 6 n : ℝ) := by exact_mod_cast le
+    have r := (div_lt_iff₀ (dn n hn)).mp (show (f 6 n : ℝ) / ((n : ℝ)^2 / 4) < 1+ε by
+      linarith [b.2])
+    linarith
+  · intro h ε he
+    have big : ∀ᶠ n : ℕ in atTop, (6 : ℝ) / ε < (n : ℝ) :=
+      tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop _)
+    filter_upwards [large,big,h (ε/2) (by linarith)] with n hn huge bound
+    rw [Real.dist_eq, Pi.div_apply, abs_lt]
+    obtain ⟨G, hg, ge⟩ := maximum_attained hn
+    have b := bound G hg
+    rw [ge, ← construction_matches] at b
+    have lo : (n : ℝ)^2 + 57 ≤ 4 * (f 6 n : ℝ) + 6*n := by exact_mod_cast lower_all hn
+    have grow := mul_lt_mul_of_pos_right ((div_lt_iff₀ he).mp huge) (nn n hn)
+    have ep := mul_pos he (pow_pos (nn n hn) 2)
+    constructor
+    · rw [lt_sub_iff_add_lt,lt_div_iff₀ (dn n hn)]
+      linarith
+    · rw [sub_lt_iff_lt_add, div_lt_iff₀ (dn n hn)]
+      linarith
+
+open scoped Classical
+
+def OutsideCases {n : ℕ} (ε : ℝ) (G : SimpleGraph (Fin n)) : Prop :=
+  (∀ R : Finset (Fin n), Shore.Restricted G R →
+    ε * (n : ℝ) < 2 * ((G.maxDegree - R.card : ℕ) : ℝ) + 6) ∧
+  ∀ U W S : Finset (Fin n), ∀ m k : Fin n → Fin n, Shore.Core G U W S m k →
+    ∀ L : ℕ, 0 < L →
+      (L : ℝ) * ε * (n : ℝ)^2 <
+        ((2 * L * (Shore.edges G S S + Shore.edges G U U + Shore.edges G W W) +
+        8 * L * S.card + 8 * Shore.err n L : ℕ) : ℝ)
+
+def Remaining : Prop := ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
+  IsKCritical G 6 → OutsideCases ε G →
+    4 * (G.edgeSet.ncard : ℝ) ≤ (1+ε) * (n : ℝ)^2
+
+theorem reduced_iff : Target917 ↔ Remaining := by
+  rw [upper_iff]
+  constructor
+  · intro h ε he
+    filter_upwards [h ε he] with n b G hg _
+    exact b G hg
+  intro h ε he
+  filter_upwards [h ε he,eventually_ge_atTop (1:ℕ)] with n b hn G hg
+  by_contra! over
+  apply not_le.mpr over
+  apply b G hg
+  constructor
+  · intro R hr
+    have bad : ¬ G.Colorable 5 := by
+      rw [← chromaticNumber_le_iff_colorable, hg.1.1]
+      norm_num
+    let gap := G.maxDegree - R.card
+    have bound := Shore.restricted_bound G bad hr (g:=gap) (by unfold gap; omega)
+    rw [Fintype.card_fin, edgeFinset_card, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq] at bound
+    have realBound : 4 * (G.edgeSet.ncard : ℝ) ≤ (n:ℝ)^2 + (2*(gap:ℝ)+6)*n := by
+      exact_mod_cast bound
+    have pos : 0 < (n : ℝ) := by exact_mod_cast hn
+    change ε * (n:ℝ) < 2*(gap:ℝ)+6
+    apply lt_of_mul_lt_mul_right _ pos.le
+    linarith
+  · intro U W S m k core L hL
+    have bound := Shore.matched_bound core L
+    rw [Fintype.card_fin] at bound
+    let cost := 2 * L * (Shore.edges G S S + Shore.edges G U U + Shore.edges G W W) +
+      8 * L * S.card + 8 * Shore.err n L
+    have natBound : 4 * L * G.edgeSet.ncard ≤ L * n^2 + cost := by
+      unfold cost
+      omega
+    have realBound : 4 * (L:ℝ) * G.edgeSet.ncard ≤ (L:ℝ) * (n:ℝ)^2 + cost := by
+      exact_mod_cast natBound
+    change (L:ℝ) * ε * (n:ℝ)^2 < (cost : ℝ)
+    linarith [mul_lt_mul_of_pos_left over (show 0 < (L:ℝ) by exact_mod_cast hL)]
+
+end Erdos917

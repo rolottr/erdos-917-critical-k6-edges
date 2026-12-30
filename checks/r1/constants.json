@@ -1,0 +1,16 @@
+{
+  "constants": {
+    "budget": "1/128",
+    "connected": 205,
+    "directed": 2084,
+    "mutual": 956,
+    "net": "1523/425984",
+    "noncut": 798,
+    "orders": "6, 8, 10, 11, 12, 13, 14, 15, 16, 17",
+    "probes": 40413,
+    "reserve": "1/52",
+    "splits": 360
+  },
+  "script": "verify_917_r1.py",
+  "script_sha256": "99dc35932b7dfca6b773a55ef53f0f81650cdab935ac1c9b932068a43465e825"
+}

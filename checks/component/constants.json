@@ -1,0 +1,8 @@
+{
+  "script": "verify.py",
+  "script_sha256": "0bd32a6830d2bdbf17a3d259a37d03cdb54031f3adc4e0772a73fe8d7d9620fb",
+  "constants": {
+    "scale": 4,
+    "checked": 53510
+  }
+}

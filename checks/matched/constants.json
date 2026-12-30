@@ -1,0 +1,8 @@
+{
+  "script": "verify.py",
+  "script_sha256": "1ab99c084788998353249fc52becf2e8df89c989069e8d64fcf487f3ea66f73c",
+  "constants": {
+    "graphs": 50440,
+    "triples": 46656
+  }
+}

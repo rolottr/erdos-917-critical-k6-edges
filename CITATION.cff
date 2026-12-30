@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use these partial results."
+type: software
+title: "Erdős 917(ii) — Conditional edge bounds for six-critical graphs"
+version: 0.1.0
+date-released: 2026-12-30
+license: Apache-2.0
+authors:
+  - given-names: Nicolas Fernando
+    family-names: Martini
+    email: nmartini.dev@gmail.com

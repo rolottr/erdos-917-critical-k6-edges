@@ -1,0 +1,7 @@
+# Matched core checks
+
+The bipartition has m matched pairs and k extra vertices, all on the first side. Every extra vertex has at least two neighbors. For (m,k) in (2,1), (2,2), (3,1), (3,2), (3,3), (4,1), enumerate all edge subsets outside the matching. For each of the <!-- const:graphs -->50440<!-- /const --> eligible labeled graphs and each extra vertex p, test whether the mates of its neighbors separate disjoint regions from p (including the deleted mate), each with a noncut matched vertex on the side of p. Disconnected graphs are tested on the component of p. The finite family samples only one placement of the extra vertices.
+
+Check the optimized sum of two integer quadratic maxima on <!-- const:triples -->46656<!-- /const --> triples a,b,c from the cube of {0,…,31,100,101,1000001,10¹²}. Plant a tighter budget on the equality case (1,1,2). These computations check finite consequences only.
+
+One mixed-side example tests a necessary qualification. Join two paths of length five at their common initial vertex p. On each arm use the matching between positions 1 and 2, and 4 and 5. The extra vertices at positions 0 and 3 have two matched neighbors each. Both noncut matched vertices are on the side opposite p. Hence a claim of same-side noncut vertices in every branch would fail. Each branch separated at position 2 contains both neighbors of its extra vertex at position 3. This illustrates the size charge in Shore.branch_count. Its proof handles arbitrary placements of the extra vertices.
